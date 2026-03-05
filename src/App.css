@@ -1,0 +1,1183 @@
+/* =============================================
+   URNA CARPS — CSS Principal
+   Paleta: #011E9C (azul) | #FFFFFF (branco) | #000000 (preto)
+   ============================================= */
+
+/* ---------- Layout geral ---------- */
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #000000;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  background: #011E9C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  box-shadow: 0 2px 8px rgba(1,30,156,0.4);
+}
+
+.header-logo {
+  max-height: 80px;
+  object-fit: contain;
+}
+
+/* ---------- Navegação ---------- */
+.app-nav {
+  background: #011E9C;
+  display: flex;
+  gap: 4px;
+  padding: 0 16px 10px;
+  justify-content: center;
+}
+
+.nav-btn {
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 6px 6px 0 0;
+  padding: 8px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.nav-btn:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: #ffffff;
+}
+
+.nav-active {
+  background: #ffffff !important;
+  color: #011E9C !important;
+  border-color: #ffffff !important;
+}
+
+.nav-logout {
+  margin-left: 24px;
+  border-color: rgba(255,100,100,0.5);
+  color: #ffcccc;
+}
+
+.nav-logout:hover {
+  background: rgba(255,0,0,0.2);
+  border-color: #ff6666;
+}
+
+/* ---------- Main ---------- */
+.app-main {
+  flex: 1;
+  padding: 24px 16px;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  background: #011E9C;
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 10px;
+  font-size: 0.8rem;
+}
+
+/* =============================================
+   TELA DE VOTAÇÃO (URNA)
+   ============================================= */
+.voting-screen {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+.urna-body {
+  background: #011E9C;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 32px rgba(1,30,156,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Display da urna */
+.urna-display {
+  background: #000000;
+  border-radius: 8px;
+  padding: 16px;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border: 3px solid #ffffff;
+}
+
+.display-label {
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.display-digits {
+  display: flex;
+  gap: 8px;
+}
+
+.digit-box {
+  width: 48px;
+  height: 60px;
+  background: #1a1a1a;
+  border: 2px solid #444;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #cccccc;
+  font-family: 'Courier New', monospace;
+}
+
+.digit-filled {
+  background: #002080;
+  border-color: #4466ff;
+  color: #ffffff;
+}
+
+/* Candidato encontrado */
+.candidate-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 8px 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.candidate-photo-box img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+}
+
+.candidate-name {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.candidate-grade {
+  color: #aaccff;
+  font-size: 0.85rem;
+}
+
+.candidate-info.not-found {
+  color: #ff9944;
+  font-weight: 700;
+  justify-content: center;
+}
+
+.vote-confirmed-msg {
+  color: #55ff88;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+  animation: pulse 0.5s ease;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Teclado numérico */
+.urna-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.key-btn {
+  background: #ffffff;
+  color: #011E9C;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  height: 56px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.4);
+}
+
+.key-btn:hover:not(:disabled) {
+  background: #e0e8ff;
+}
+
+.key-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.4);
+}
+
+.key-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.key-empty {
+  height: 56px;
+}
+
+/* Botões de ação */
+.urna-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-corrige {
+  background: #ff6600;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  height: 50px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.15s;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.3);
+}
+
+.btn-corrige:hover:not(:disabled) {
+  background: #cc5500;
+}
+
+.btn-corrige:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-nulo {
+  background: #888800;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  height: 50px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.15s;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.3);
+}
+
+.btn-nulo:hover:not(:disabled) {
+  background: #666600;
+}
+
+.btn-nulo:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-confirma {
+  background: #00aa44;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  height: 50px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.15s;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.3);
+}
+
+.btn-confirma:hover:not(:disabled) {
+  background: #008833;
+}
+
+.btn-confirma:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =============================================
+   PAINEL ADMINISTRATIVO
+   ============================================= */
+.admin-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-title {
+  font-size: 1.4rem;
+  color: #011E9C;
+  margin: 0;
+  border-bottom: 3px solid #011E9C;
+  padding-bottom: 10px;
+}
+
+/* Abas internas do admin */
+.admin-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 2px solid #011E9C;
+  padding-bottom: 0;
+}
+
+.admin-tab-btn {
+  background: #e8ecff;
+  color: #011E9C;
+  border: 2px solid #c0caff;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  padding: 8px 22px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-bottom: -2px;
+}
+
+.admin-tab-btn:hover {
+  background: #d0d8ff;
+}
+
+.admin-tab-active {
+  background: #011E9C !important;
+  color: #ffffff !important;
+  border-color: #011E9C !important;
+}
+
+.admin-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-grade-section {
+  background: #f5f7ff;
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid #d0d8ff;
+}
+
+.admin-grade-title {
+  color: #011E9C;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+  border-left: 4px solid #011E9C;
+  padding-left: 8px;
+}
+
+.admin-table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-row {
+  display: grid;
+  grid-template-columns: 60px 50px 1fr 100px 60px 160px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #e0e6ff;
+}
+
+.admin-row-header {
+  background: #011E9C;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.admin-photo img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #011E9C;
+}
+
+.admin-number {
+  font-weight: 800;
+  color: #011E9C;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.admin-name {
+  font-weight: 600;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-edit {
+  background: #011E9C;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-edit:hover {
+  background: #0230cc;
+}
+
+.btn-danger-sm {
+  background: #cc0000;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-danger-sm:hover {
+  background: #990000;
+}
+
+.empty-admin {
+  text-align: center;
+  padding: 48px;
+  color: #555;
+}
+
+/* =============================================
+   TELA DE RESULTADOS
+   ============================================= */
+.results-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.results-title {
+  color: #011E9C;
+  font-size: 1.6rem;
+  text-align: center;
+  border-bottom: 3px solid #011E9C;
+  padding-bottom: 10px;
+}
+
+.grade-results {
+  background: #f5f7ff;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #c8d4ff;
+}
+
+.grade-title {
+  color: #011E9C;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+  border-left: 5px solid #011E9C;
+  padding-left: 10px;
+}
+
+.winner-banner {
+  background: #011E9C;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+
+.winner-banner.tie {
+  background: #5533aa;
+}
+
+.results-table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.results-row {
+  display: grid;
+  grid-template-columns: 60px 50px 1fr 70px 180px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #e0e6ff;
+}
+
+.results-header {
+  background: #011E9C;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.row-winner {
+  background: #fffbe6;
+  border: 1px solid #f0c000;
+}
+
+.res-photo img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #011E9C;
+}
+
+.res-number {
+  font-weight: 800;
+  color: #011E9C;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.res-name {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rank-badge {
+  background: #011E9C;
+  color: #ffffff;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.res-votes {
+  font-weight: 800;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #011E9C;
+}
+
+.pct-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.pct-bar {
+  height: 12px;
+  background: #011E9C;
+  border-radius: 4px;
+  min-width: 2px;
+  max-width: 120px;
+  transition: width 0.5s ease;
+}
+
+.pct-bar-wrap span {
+  font-size: 0.8rem;
+  color: #444;
+  white-space: nowrap;
+}
+
+.total-votes {
+  font-size: 0.85rem;
+  color: #555;
+  text-align: right;
+  margin: 0;
+}
+
+.empty-results {
+  text-align: center;
+  color: #888;
+  padding: 40px;
+  font-size: 1.1rem;
+}
+
+/* Votos especiais (brancos e nulos) */
+.special-votes-box {
+  background: #f0f2ff;
+  border: 2px solid #c0caff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 8px;
+}
+
+.special-votes-title {
+  color: #011E9C;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 14px 0;
+  border-left: 5px solid #011E9C;
+  padding-left: 10px;
+}
+
+.special-votes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.special-vote-item {
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid transparent;
+}
+
+.special-vote-item.blank {
+  background: #fff9e6;
+  border-color: #e6c800;
+}
+
+.special-vote-item.null {
+  background: #fff0f0;
+  border-color: #cc5555;
+}
+
+.special-vote-item.total {
+  background: #f0f0f0;
+  border-color: #999;
+}
+
+.special-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #444;
+  text-align: center;
+}
+
+.special-count {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #011E9C;
+}
+
+/* =============================================
+   MODAL
+   ============================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 28px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-title {
+  color: #011E9C;
+  font-size: 1.3rem;
+  margin: 0 0 16px 0;
+  text-align: center;
+}
+
+.password-modal {
+  max-width: 360px;
+}
+
+/* =============================================
+   FORMULÁRIO DE CANDIDATO
+   ============================================= */
+.candidate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #011E9C;
+  margin-bottom: -4px;
+}
+
+.optional-tag {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: #888;
+  font-style: italic;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #c0caff;
+  border-radius: 7px;
+  font-size: 0.95rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus {
+  border-color: #011E9C;
+}
+
+.file-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.file-name-display {
+  font-size: 0.85rem;
+  color: #555;
+  font-style: italic;
+}
+
+.photo-preview {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.photo-preview img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #011E9C;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  justify-content: flex-end;
+}
+
+/* =============================================
+   BOTÕES GLOBAIS
+   ============================================= */
+.btn-primary {
+  background: #011E9C;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: #0230cc;
+}
+
+.btn-secondary {
+  background: #e8ecff;
+  color: #011E9C;
+  border: 2px solid #011E9C;
+  border-radius: 7px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #d0d8ff;
+}
+
+.btn-danger {
+  background: #cc0000;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-danger:hover {
+  background: #990000;
+}
+
+/* ---------- Mensagem de erro ---------- */
+.error-msg {
+  color: #cc0000;
+  font-size: 0.85rem;
+  margin: 2px 0;
+}
+
+/* ---------- Botão zerar votos ---------- */
+.btn-reset-votes {
+  background: #ffffff;
+  color: #cc0000;
+  border: 2px solid #cc0000;
+  border-radius: 7px;
+  padding: 9px 18px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-reset-votes:hover {
+  background: #cc0000;
+  color: #ffffff;
+}
+
+/* ---------- Modal de reset ---------- */
+.reset-modal {
+  max-width: 400px;
+  text-align: center;
+}
+
+.reset-modal-icon {
+  font-size: 3rem;
+  margin-bottom: 4px;
+}
+
+.reset-modal-desc {
+  color: #444;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+}
+
+.reset-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.reset-modal-actions .btn-danger {
+  min-width: 130px;
+}
+
+.reset-modal-actions .btn-secondary {
+  min-width: 130px;
+}
+
+/* =============================================
+   RESPONSIVO
+   ============================================= */
+
+/* --- Tablet (≤ 768px) --- */
+@media (max-width: 768px) {
+  /* Header */
+  .header-logo {
+    max-height: 60px;
+  }
+
+  /* Nav */
+  .app-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .nav-btn {
+    padding: 7px 14px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+  }
+
+  .nav-logout {
+    margin-left: 0;
+  }
+
+  /* Main */
+  .app-main {
+    padding: 16px 12px;
+  }
+
+  /* Admin table → card layout */
+  .admin-row-header {
+    display: none;
+  }
+
+  .admin-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    position: relative;
+  }
+
+  .admin-photo {
+    display: flex;
+    justify-content: center;
+  }
+
+  .admin-photo img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .admin-number {
+    text-align: center;
+    font-size: 1.3rem;
+  }
+
+  .admin-name {
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  .admin-actions {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-edit,
+  .btn-danger-sm {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+
+  /* Results table → card layout */
+  .results-row.results-header {
+    display: none;
+  }
+
+  .results-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .res-photo img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .res-number {
+    font-size: 1.2rem;
+  }
+
+  .res-name {
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .res-votes {
+    font-size: 1.3rem;
+  }
+
+  .res-pct {
+    width: 100%;
+  }
+
+  .pct-bar-wrap {
+    justify-content: center;
+  }
+
+  .pct-bar {
+    max-width: 80px;
+  }
+
+  .total-votes {
+    text-align: center;
+  }
+
+  /* Abas admin */
+  .admin-tab-btn {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  /* Form actions */
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions .btn-primary,
+  .form-actions .btn-danger {
+    width: 100%;
+  }
+
+  /* Especiais */
+  .special-votes-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* --- Mobile (≤ 480px) --- */
+@media (max-width: 480px) {
+  /* Header */
+  .header-logo {
+    max-height: 48px;
+  }
+
+  /* Nav: ícone + texto menor */
+  .nav-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  /* Main */
+  .app-main {
+    padding: 12px 8px;
+  }
+
+  /* Urna */
+  .urna-body {
+    padding: 14px 10px;
+    gap: 12px;
+    border-radius: 12px;
+  }
+
+  .urna-display {
+    padding: 12px 8px;
+    min-height: 140px;
+    gap: 8px;
+  }
+
+  .display-label {
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+  }
+
+  .digit-box {
+    width: 42px;
+    height: 54px;
+    font-size: 1.7rem;
+  }
+
+  .candidate-photo-box img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .candidate-name {
+    font-size: 0.95rem;
+  }
+
+  .candidate-grade {
+    font-size: 0.78rem;
+  }
+
+  .key-btn {
+    font-size: 1.25rem;
+    height: 48px;
+  }
+
+  .key-empty {
+    height: 48px;
+  }
+
+  .btn-corrige,
+  .btn-nulo,
+  .btn-confirma {
+    height: 44px;
+    font-size: 0.72rem;
+    letter-spacing: 0.5px;
+  }
+
+  /* Admin */
+  .admin-title {
+    font-size: 1.2rem;
+  }
+
+  .admin-grade-section {
+    padding: 10px;
+  }
+
+  .admin-photo img {
+    width: 56px;
+    height: 56px;
+  }
+
+  /* Resultados */
+  .results-title {
+    font-size: 1.3rem;
+  }
+
+  .grade-results {
+    padding: 12px;
+  }
+
+  .winner-banner {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+
+  .special-votes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .special-count {
+    font-size: 1.6rem;
+  }
+
+  /* Modal */
+  .modal {
+    padding: 18px 14px;
+    border-radius: 10px;
+  }
+
+  .modal-title {
+    font-size: 1.1rem;
+  }
+}
+
+
